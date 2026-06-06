@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teras Malioboro</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background: #faf7f0;
+            color: #333;
+        }
+
+        /* ================= NAVBAR ================= */
+.profile-dropdown{
+    position: relative;
+    cursor: pointer;
+}
+
+.profile-img{
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #1f4d36;
+}
+
+.dropdown-menu{
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 160px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    display: none;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+.profile-dropdown:hover .dropdown-menu{
+    display:block;
+}
+
+.dropdown-menu a{
+    display:block;
+    padding:12px 15px;
+    text-decoration:none;
+    color:#333;
+}
+        nav{
+            width: 100%;
+            background: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo h1{
+            color: #1f4d36;
+            font-size: 35px;
+        }
+
+        .logo p{
+            color: #a58b5e;
+            font-size: 14px;
+        }
+
+        nav ul{
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a{
+            text-decoration: none;
+            color: #1f4d36;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover{
+            color: #b8860b;
+        }
+
+        /* ================= HERO VIDEO ================= */
+
+        .video-section{
+            width: 90%;
+            margin: 40px auto;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        /* ================= SLIDER + PENJELASAN ================= */
+
+        .about-section{
+            width: 90%;
+            margin: auto;
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .slider-box{
+            width: 50%;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .slider-box img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .penjelasan-box{
+            width: 50%;
+            background: #f5f0e5;
+            padding: 35px;
+            border-radius: 20px;
+        }
+
+        .penjelasan-box h2{
+            color: #1f4d36;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .penjelasan-box p{
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* ================= FASILITAS ================= */
+
+        .fasilitas{
+            width: 90%;
+            margin: 70px auto;
+        }
+
+        .fasilitas h2{
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1f4d36;
+            font-size: 40px;
+        }
+
+        .grid{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .card{
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover{
+            transform: translateY(-5px);
+        }
+
+        .card img{
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-body{
+            padding: 20px;
+        }
+
+        .card-body h3{
+            color: #1f4d36;
+            margin-bottom: 10px;
+        }
+
+        .card-body p{
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* ================= MAPS + DETAIL ================= */
+
+        .maps-detail{
+            width: 90%;
+            margin: auto;
+            display: flex;
+            gap: 30px;
+            margin-bottom: 70px;
+        }
+
+        .maps{
+            width: 60%;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .detail{
+            width: 40%;
+            background: #f5f0e5;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .detail h2{
+            color: #1f4d36;
+            margin-bottom: 20px;
+            font-size: 35px;
+        }
+
+        .detail p{
+            margin-bottom: 18px;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer{
+            background: #1f4d36;
+            color: white;
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        footer h2{
+            margin-bottom: 15px;
+        }
+
+        footer p{
+            line-height: 1.8;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:768px){
+
+            nav{
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul{
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .about-section{
+                flex-direction: column;
+            }
+
+            .slider-box,
+            .penjelasan-box{
+                width: 100%;
+            }
+
+            .grid{
+                grid-template-columns: 1fr;
+            }
+
+            .maps-detail{
+                flex-direction: column;
+            }
+
+            .maps,
+            .detail{
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+            <h1>Teras Malioboro</h1>
+            <p>Ruang Publik Rasa Yogyakarta</p>
+        </div>
+
+   <ul>
+
+    <li><a href="#">Beranda</a></li>
+    <li><a href="#">Tentang</a></li>
+    <li><a href="#">Fasilitas</a></li>
+    <li><a href="#">Lokasi</a></li>
+    <li><a href="#">Kontak</a></li>
+
+
+
+<li class="profile-dropdown"><img
+    src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+    class="profile-img"
+    alt="Profile"
+>
+
+<div class="dropdown-menu">
+
+    <div id="userInfo"
+         style="
+            padding:12px 15px;
+            font-weight:bold;
+            color:#1f4d36;
+            border-bottom:1px solid #eee;">
+    </div>
+
+    <div id="authArea">
+        <a href="login/index.html">
+            Login
+        </a>
+    </div>
+
+</div>
+
+</li>
+
+
+</ul>
+
+    </nav>
+
+    <!-- ================= IFRAME YOUTUBE ================= -->
+
+    <section class="video-section">
+
+        <iframe width="100%" height="500"
+            src="https://www.youtube.com/embed/7v-gdrBTc_U"
+            title="Video Teras Malioboro"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+
+    </section>
+
+    <!-- ================= SLIDER + PENJELASAN ================= -->
+
+    <section class="about-section">
+
+        <div class="slider-box">
+            <img src="pict.jpg" alt="">
+        </div>
+
+        <div class="penjelasan-box">
+
+            <h2>Tentang Teras Malioboro</h2>
+
+            <p>
+                Teras Malioboro merupakan kawasan wisata dan ruang publik
+                modern di Kota Yogyakarta yang menghadirkan suasana nyaman,
+                tertata, dan ramah wisatawan.
+                Tempat ini menjadi pusat aktivitas masyarakat, wisata kuliner,
+                area bersantai, hingga tempat berkembangnya UMKM lokal khas Jogja.
+            </p>
+
+    
+
+
+        </div>
+
+    </section>
+
+    <!-- ================= FASILITAS ================= -->
+
+    <section class="fasilitas">
+
+        <h2>Fasilitas Teras Malioboro</h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop" alt="">
+
+                <div class="card-body">
+                    <h3>Tempat Duduk</h3>
+                    <p>
+                        Area duduk nyaman untuk pengunjung menikmati suasana Malioboro.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1200&auto=format&fit=crop" alt="">
+
+                <div class="card-body">
+                    <h3>Penerangan</h3>
+                    <p>
+                        Lampu jalan estetik yang membuat suasana malam semakin indah.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop" alt="">
+
+                <div class="card-body">
+                    <h3>Spot Foto</h3>
+                    <p>
+                        Banyak tempat menarik untuk mengabadikan momen terbaik.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="">
+
+                <div class="card-body">
+                    <h3>Ruang Hijau</h3>
+                    <p>
+                        Area tanaman dan pohon yang membuat suasana lebih sejuk.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="">
+
+                <div class="card-body">
+                    <h3>Kuliner</h3>
+                    <p>
+                        Menyediakan berbagai makanan khas Yogyakarta yang lezat.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop" alt="">
+
+                <div class="card-body">
+                    <h3>Keamanan</h3>
+                    <p>
+                        Area wisata aman dan nyaman untuk seluruh pengunjung.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= MAPS + DETAIL ================= -->
+
+    <section class="maps-detail">
+
+        <!-- MAPS -->
+
+        <div class="maps">
+
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.899581696843!2d110.3928100740499!3d-7.800455306955081!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a57669d43fe55%3A0x75fae1bb400d4da5!2sSMA%20Negeri%208%20Yogyakarta!5e0!3m2!1sen!2sid!4v1778126595811!5m2!1sen!2sid"
+                width="100%"
+                height="450"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
+        </div>
+
+        <!-- DETAIL -->
+
+        <div class="detail">
+
+            <h2>Detail Lokasi</h2>
+
+            <p>
+                <b>Alamat :</b><br>
+                Jalan Malioboro, Yogyakarta
+            </p>
+
+            <p>
+                <b>Jam Operasional :</b><br>
+                24 Jam
+            </p>
+
+            <p>
+                <b>Fasilitas :</b><br>
+                Tempat duduk, lampu jalan, spot foto,
+                kuliner, dan ruang publik.
+            </p>
+
+            <p>
+                <b>Kontak :</b><br>
+                terasmalioboro@gmail.com
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h2>Teras Malioboro</h2>
+
+        <p>
+            Website wisata dan ruang publik khas Yogyakarta.<br>
+            © 2026 Teras Malioboro
+        </p>
+
+    </footer>
+<script src="js/welcome.js"></script>
+
+
+</body>
+</html>
